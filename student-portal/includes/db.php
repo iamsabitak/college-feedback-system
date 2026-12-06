@@ -1,8 +1,13 @@
 <?php
-$DB_HOST = 'localhost';
-$DB_NAME = 'college_feedback_system';
-$DB_USER = 'root';
-$DB_PASS = 'root';
+$env = parse_ini_file(__DIR__ . '/../../.env', false, INI_SCANNER_RAW);
+if ($env === false) {
+    throw new RuntimeException('Unable to load the .env file. Copy .env.example to .env and configure MySQL credentials.');
+}
+
+$DB_HOST = getenv('DB_HOST') ?: ($env['DB_HOST'] ?? 'localhost');
+$DB_NAME = getenv('DB_NAME') ?: ($env['DB_NAME'] ?? 'college_feedback_system');
+$DB_USER = getenv('DB_USER') ?: ($env['DB_USER'] ?? 'root');
+$DB_PASS = getenv('DB_PASS') ?: ($env['DB_PASS'] ?? '');
 
 try {
     $pdo = new PDO(
